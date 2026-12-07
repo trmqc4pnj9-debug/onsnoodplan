@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Uitnodiging – Ons Noodplan</title>
+<style>
+  :root { color-scheme: light dark; --groen: #1F6F5C; }
+  body { font-family: -apple-system, system-ui, "Segoe UI", sans-serif; line-height: 1.55;
+         max-width: 30rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; text-align: center; }
+  h1 { font-size: 1.6rem; margin: .5rem 0; }
+  .knop { display: block; background: var(--groen); color: #fff; text-decoration: none;
+          font-weight: 600; font-size: 1.1rem; padding: 1rem; border-radius: 14px; margin: 1.5rem 0 1rem; }
+  .code { font-family: ui-monospace, Menlo, monospace; font-size: 1.15rem; letter-spacing: .06em;
+          padding: .8rem; border: 2px dashed var(--groen); border-radius: 12px; word-break: break-all; }
+  .kopieer { margin-top: .6rem; font-size: 1rem; padding: .6rem 1rem; border-radius: 10px;
+             border: 1px solid #999; background: transparent; color: inherit; }
+  ol { text-align: left; }
+  .klein { font-size: .9rem; color: #777; }
+  .fout { display: none; }
+</style>
+</head>
+<body>
+<p style="font-size:3rem;margin:0">🏠</p>
+<h1>Je bent uitgenodigd voor een noodplan</h1>
+<p>Een gezinslid heeft je uitgenodigd om mee te doen met jullie noodplan in de app <strong>Ons Noodplan</strong>.</p>
+
+<div id="met-code">
+  <a class="knop" id="open">Open in de app</a>
+
+  <p><strong>Lukt dat niet?</strong></p>
+  <ol>
+    <li>Installeer de app Ons Noodplan.</li>
+    <li>Kies <strong>Meedoen met een code</strong>.</li>
+    <li>Vul deze code in:</li>
+  </ol>
+  <div class="code" id="code"></div>
+  <button class="kopieer" id="kopieer" type="button">Kopieer code</button>
+
+  <p class="klein">De code is 7 dagen geldig en werkt één keer. Deel hem niet verder: met deze code kan iemand jullie plan lezen.</p>
+</div>
+
+<p class="fout" id="geen-code">Deze link is niet compleet. Vraag het gezinslid om je opnieuw uit te nodigen.</p>
+
+<p class="klein">De code staat alleen in deze link op jouw telefoon; hij wordt niet naar deze website gestuurd.<br>
+<a href="../privacy/">Privacyverklaring</a></p>
+
+<script>
+  var code = decodeURIComponent((location.hash || '').slice(1)).trim();
+  if (!/^[A-Za-z0-9-]{8,40}$/.test(code)) {
+    document.getElementById('met-code').style.display = 'none';
+    document.getElementById('geen-code').style.display = 'block';
+  } else {
+    document.getElementById('code').textContent = code;
+    document.getElementById('open').href = 'onsnoodplan://invite?code=' + encodeURIComponent(code);
+    document.getElementById('kopieer').onclick = function () {
+      navigator.clipboard.writeText(code).then(function () {
+        document.getElementById('kopieer').textContent = 'Gekopieerd';
+      });
+    };
+  }
+</script>
+</body>
+</html>
