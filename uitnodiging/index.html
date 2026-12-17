@@ -48,7 +48,12 @@
 <a href="../privacy/">Privacyverklaring</a></p>
 
 <script>
-  var code = decodeURIComponent((location.hash || '').slice(1)).trim();
+  var code = '';
+  try {
+    code = decodeURIComponent((location.hash || '').slice(1)).trim();
+  } catch (e) {
+    code = '';
+  }
   if (!/^[A-Za-z0-9-]{8,40}$/.test(code)) {
     document.getElementById('met-code').style.display = 'none';
     document.getElementById('geen-code').style.display = 'block';
